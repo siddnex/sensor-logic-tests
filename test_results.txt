@@ -1,0 +1,66 @@
+SWYNEX Task 03 - Test Results
+
+--- practice-data.csv (24 rows) ---
+SAMPLE-0001 | voltage | NOMINAL | 42.0 <= 60.0
+SAMPLE-0002 | current | NOMINAL | 14.0 <= 57.0
+SAMPLE-0003 | temperature | ALERT | 71.0 > 56.0
+SAMPLE-0004 | voltage | ALERT | 87.0 > 48.0
+SAMPLE-0005 | temperature | NOMINAL | 17.0 <= 48.0
+SAMPLE-0006 | temperature | NOMINAL | 25.0 <= 57.0
+SAMPLE-0007 | temperature | ALERT | 82.0 > 59.0
+SAMPLE-0008 | current | ALERT | 59.0 > 42.0
+SAMPLE-0009 | voltage | ALERT | 73.0 > 50.0
+SAMPLE-0010 | current | NOMINAL | 22.0 <= 40.0
+SAMPLE-0011 | voltage | NOMINAL | 36.0 <= 51.0
+SAMPLE-0012 | voltage | ALERT | 74.0 > 57.0
+SAMPLE-0013 | current | NOMINAL | 9.0 <= 57.0
+SAMPLE-0014 | voltage | ALERT | 56.0 > 51.0
+SAMPLE-0015 | temperature | ALERT | 73.0 > 40.0
+SAMPLE-0016 | voltage | NOMINAL | 19.0 <= 54.0
+SAMPLE-0017 | temperature | NOMINAL | 6.0 <= 41.0
+SAMPLE-0018 | current | ALERT | 72.0 > 51.0
+SAMPLE-0019 | temperature | ALERT | 54.0 > 53.0
+SAMPLE-0020 | voltage | NOMINAL | 26.0 <= 52.0
+SAMPLE-0021 | temperature | ALERT | 92.0 > 52.0
+SAMPLE-0022 | current | NOMINAL | 35.0 <= 50.0
+SAMPLE-0023 | current | ALERT | 52.0 > 41.0
+SAMPLE-0024 | temperature | ALERT | 85.0 > 52.0
+Counts: {'NOMINAL': 11, 'ALERT': 13, 'FAULT': 0}
+
+--- mock-input.json (24 rows) ---
+SAMPLE-0001 | voltage | NOMINAL | 42.0 <= 60.0
+SAMPLE-0002 | current | NOMINAL | 14.0 <= 57.0
+SAMPLE-0003 | temperature | ALERT | 71.0 > 56.0
+SAMPLE-0004 | voltage | ALERT | 87.0 > 48.0
+SAMPLE-0005 | temperature | NOMINAL | 17.0 <= 48.0
+SAMPLE-0006 | temperature | NOMINAL | 25.0 <= 57.0
+SAMPLE-0007 | temperature | ALERT | 82.0 > 59.0
+SAMPLE-0008 | current | ALERT | 59.0 > 42.0
+SAMPLE-0009 | voltage | ALERT | 73.0 > 50.0
+SAMPLE-0010 | current | NOMINAL | 22.0 <= 40.0
+SAMPLE-0011 | voltage | NOMINAL | 36.0 <= 51.0
+SAMPLE-0012 | voltage | ALERT | 74.0 > 57.0
+SAMPLE-0013 | current | NOMINAL | 9.0 <= 57.0
+SAMPLE-0014 | voltage | ALERT | 56.0 > 51.0
+SAMPLE-0015 | temperature | ALERT | 73.0 > 40.0
+SAMPLE-0016 | voltage | NOMINAL | 19.0 <= 54.0
+SAMPLE-0017 | temperature | NOMINAL | 6.0 <= 41.0
+SAMPLE-0018 | current | ALERT | 72.0 > 51.0
+SAMPLE-0019 | temperature | ALERT | 54.0 > 53.0
+SAMPLE-0020 | voltage | NOMINAL | 26.0 <= 52.0
+SAMPLE-0021 | temperature | ALERT | 92.0 > 52.0
+SAMPLE-0022 | current | NOMINAL | 35.0 <= 50.0
+SAMPLE-0023 | current | ALERT | 52.0 > 41.0
+SAMPLE-0024 | temperature | ALERT | 85.0 > 52.0
+Counts: {'NOMINAL': 11, 'ALERT': 13, 'FAULT': 0}
+
+CSV vs JSON parity: PASS
+
+--- Validation Cases ---
+T01 | PASS | Normal input | expected=NOMINAL | observed=NOMINAL | val='42', thresh=60, status=open -> 42.0 <= 60.0
+T02 | PASS | Missing or empty input | expected=FAULT | observed=FAULT | val='', thresh=56, status=open -> missing value or threshold
+T03 | PASS | Constraint violation (negative) | expected=FAULT | observed=FAULT | val='-5', thresh=60, status=open -> out-of-range negative value -5.0
+T04 | PASS | Out-of-range high value | expected=ALERT | observed=ALERT | val='92', thresh=52, status=open -> 92.0 > 52.0
+T05 | PASS | Exact boundary value | expected=NOMINAL | observed=NOMINAL | val='60', thresh=60, status=closed -> 60.0 <= 60.0
+T06 | PASS | Non-finite NaN sample | expected=FAULT | observed=FAULT | val='NaN', thresh=56, status=pending -> non-finite value 'NaN'
+Passed: 6/6

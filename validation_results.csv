@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,NOMINAL,NOMINAL,PASS,"val='42', thresh=60, status=open -> 42.0 <= 60.0"
+T02,Missing or empty input,FAULT,FAULT,PASS,"val='', thresh=56, status=open -> missing value or threshold"
+T03,Constraint violation (negative),FAULT,FAULT,PASS,"val='-5', thresh=60, status=open -> out-of-range negative value -5.0"
+T04,Out-of-range high value,ALERT,ALERT,PASS,"val='92', thresh=52, status=open -> 92.0 > 52.0"
+T05,Exact boundary value,NOMINAL,NOMINAL,PASS,"val='60', thresh=60, status=closed -> 60.0 <= 60.0"
+T06,Non-finite NaN sample,FAULT,FAULT,PASS,"val='NaN', thresh=56, status=pending -> non-finite value 'NaN'"
